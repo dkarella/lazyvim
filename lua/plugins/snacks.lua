@@ -1,3 +1,5 @@
+local edit = vim.fn.shellescape(vim.fn.stdpath("config") .. "/scripts/lazygit-edit")
+
 return {
   "snacks.nvim",
   opts = {
@@ -14,9 +16,16 @@ return {
     lazygit = {
       win = {
         position = "float",
-        border = "rounded",
-        width = 0.9,
-        height = 0.9,
+        border = "none",
+        width = 0,
+        height = 0,
+      },
+      -- The default edit command quits lazygit. This one hides it, so that it keeps its state.
+      config = {
+        os = {
+          edit = edit .. " {{filename}}",
+          editAtLine = edit .. " {{filename}} {{line}}",
+        },
       },
     },
     picker = {

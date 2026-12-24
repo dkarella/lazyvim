@@ -1,0 +1,13 @@
+#!/bin/sh
+# Lazygit runs this to open a file: lazygit-edit FILE [LINE]
+file=$1 line=${2:-0}
+if [ -z "$NVIM" ]; then
+  [ "$line" = 0 ] && exec nvim -- "$file"
+  exec nvim "+$line" -- "$file"
+fi
+case $file in
+  /*) ;;
+  *) file=$PWD/$file ;;
+esac
+file=$(printf %s "$file" | sed "s/'/''/g")
+exec nvim --server "$NVIM" --remote-expr "v:lua.require'pr_review'.edit('$file', $line)" >/dev/null
